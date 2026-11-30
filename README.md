@@ -64,10 +64,9 @@ This repository ships with native `.claude-plugin/marketplace.json` and `.claude
 
 ### 2. ChatGPT & Gemini Web (Free/Paid)
 1. Open [`templates/universal-system-prompt.md`](templates/universal-system-prompt.md).
-2. Copy the prompt block.
-3. Paste into your platform's custom instruction field:
-   - **ChatGPT:** *Settings* > *Personalization* > *Custom Instructions* ("How would you like ChatGPT to respond?"). No link required.
-   - **Gemini:** *Gemini Gems* > *Instructions*.
+2. Choose the section matching your platform's character limit:
+   - **ChatGPT (*Settings* > *Personalization* > *Custom Instructions*):** Copy **Section 1 (Compact Version, `<1,000 chars`)** into *"How would you like ChatGPT to respond?"*. No link required.
+   - **Gemini Web (*Settings* > *Petunjuk Anda untuk Gemini*):** Add the short modular cards from **Section 2** one by one via **`+ Tambahkan`** (or paste **Section 3** into **Gemini Gems**).
 
 ### 3. Google Antigravity (Terminal One-Line Installer)
 * **Windows (PowerShell):**
