@@ -37,7 +37,7 @@ Verify that the configuration is active and summarize the loaded skills.
 
 | Environment | Supported Tools | Installation Method |
 | :--- | :--- | :--- |
-| **Agentic IDE** | Antigravity | Run quick install prompt or `git clone` to plugins directory |
+| **Agentic IDE** | Antigravity | Run 1-line installer (`install.ps1` / `install.sh`) or quick install prompt |
 | **Claude Ecosystem** | Claude Desktop, Claude Code | Add as a custom **Plugin Marketplace** via `.claude-plugin/marketplace.json` |
 | **Code Editors** | Cursor, Windsurf, Copilot | Copy corresponding file from `templates/` to project root |
 | **Terminal CLI** | Claude Code, Aider, Gemini CLI | Use `templates/CLAUDE.md` or set as system prompt |
