@@ -1,8 +1,8 @@
 # Antigravity Essentials
 
-Universal developer rules and skill bundle for **Antigravity, Cursor, Claude Code, Windsurf, Copilot, ChatGPT, Claude.ai, and Gemini**. Focuses on token efficiency (Caveman Lite), pragmatic senior engineering, clean comment hygiene, bespoke UI/UX craft, and natural language editing.
+Universal developer rules, plugin marketplace, and skill bundle for **Antigravity, Claude Desktop, Claude Code, Cursor, Windsurf, Copilot, ChatGPT, and Gemini**. Focuses on token efficiency (Caveman Lite), pragmatic senior engineering, clean comment hygiene, reproducible ML/data pipelines, git discipline, bespoke UI/UX craft, and natural language editing.
 
-Compatible with free and paid tiers across web browsers, IDEs, and terminal CLIs.
+Compatible with free and paid tiers across web browsers, desktop apps, IDEs, and terminal CLIs.
 
 ---
 
@@ -24,39 +24,49 @@ Verify that the configuration is active and summarize the loaded skills.
 
 | Environment | Supported Tools | Installation Method |
 | :--- | :--- | :--- |
-| **Agentic IDE** | Antigravity | Run quick install prompt or git clone to plugins directory |
+| **Agentic IDE** | Antigravity | Run quick install prompt or `git clone` to plugins directory |
+| **Claude Ecosystem** | Claude Desktop, Claude Code | Add as a custom **Plugin Marketplace** via `.claude-plugin/marketplace.json` |
 | **Code Editors** | Cursor, Windsurf, Copilot | Copy corresponding file from `templates/` to project root |
 | **Terminal CLI** | Claude Code, Aider, Gemini CLI | Use `templates/CLAUDE.md` or set as system prompt |
 | **Web Browsers** | ChatGPT, Claude.ai, Gemini (Free/Paid) | Paste `templates/universal-system-prompt.md` into Custom Instructions |
 
 ---
 
-## Web Browser Setup (ChatGPT, Claude.ai, Gemini)
+## Setup by Platform
 
+### 1. Claude Desktop & Claude Code (Plugin Marketplace)
+This repository ships with native `.claude-plugin/marketplace.json` and `.claude-plugin/plugin.json` manifests.
+
+* **Claude Desktop (UI):**
+  1. Open **Plugins** -> **Add marketplace**.
+  2. Enter `https://github.com/FuzailFr/antigravity-essentials`.
+  3. Enable **Sync automatically** and click **Sync**.
+  4. Install **Antigravity essentials** from Discover.
+* **Claude Code (CLI):**
+  ```bash
+  /plugin marketplace add FuzailFr/antigravity-essentials
+  /plugin install antigravity-essentials@antigravity-essentials
+  ```
+* **Claude.ai Free (Chat / Projects):** Copy [`templates/CLAUDE.md`](templates/CLAUDE.md) or [`templates/universal-system-prompt.md`](templates/universal-system-prompt.md) into **Project Instructions** or attach it directly to a chat.
+
+### 2. ChatGPT & Gemini Web (Free/Paid)
 1. Open [`templates/universal-system-prompt.md`](templates/universal-system-prompt.md).
-2. Copy the text block.
+2. Copy the prompt block.
 3. Paste into your platform's custom instruction field:
-   - **ChatGPT:** *Settings* > *Custom Instructions* (or Custom GPTs).
-   - **Claude.ai:** *Projects* > *Project Instructions* (or start of a new chat).
+   - **ChatGPT:** *Settings* > *Personalization* > *Custom Instructions* ("How would you like ChatGPT to respond?"). No link required.
    - **Gemini:** *Gemini Gems* > *Instructions*.
 
----
-
-## Manual Installation (Terminal)
-
-### Google Antigravity
-- Linux / macOS:
+### 3. Google Antigravity (Terminal)
+* Linux / macOS:
   ```bash
   git clone https://github.com/FuzailFr/antigravity-essentials.git "$HOME/.gemini/config/plugins/antigravity-essentials"
   ```
-- Windows (PowerShell):
+* Windows (PowerShell):
   ```powershell
   git clone https://github.com/FuzailFr/antigravity-essentials.git "$env:USERPROFILE\.gemini\config\plugins\antigravity-essentials"
   ```
 
-### Direct Download for IDEs & CLIs
-Download pre-configured rule files directly into your project root:
-
+### 4. Direct Rule Download (Cursor, Claude Code, Windsurf)
 ```bash
 # Cursor
 curl -fsSL https://raw.githubusercontent.com/FuzailFr/antigravity-essentials/main/templates/.cursorrules -o .cursorrules
@@ -84,6 +94,14 @@ curl -fsSL https://raw.githubusercontent.com/FuzailFr/antigravity-essentials/mai
   Rule sets enforcing code comment hygiene (no obvious comment filler), accessible human UI, responsive mobile layouts, and natural copy.  
   *Author:* [Miqdad Badjuber](https://github.com/miqdadbadjuber/anti-slop)
 
+- **data-craft**  
+  Reproducible Python ML pipelines, strict train/test leakage prevention, statistical significance testing, and publication-ready `matplotlib`/`seaborn` charts.  
+  *Author:* [FuzailFr](https://github.com/FuzailFr)
+
+- **git-hygiene**  
+  Safe pre-commit inspection, Conventional Commits formatting without emoji slop, atomic commits, and diff-grounded PR summaries.  
+  *Author:* [FuzailFr](https://github.com/FuzailFr)
+
 - **impeccable**  
   Design language and UX review standard. Polishes visual hierarchy, typography, design tokens, color contrast, and eliminates generic AI aesthetics.  
   *Author:* [Paul Bakaus](https://github.com/pbakaus/impeccable)
@@ -105,9 +123,12 @@ antigravity-essentials/
 ├── README.md
 ├── LICENSE
 ├── plugin.json                # Native Antigravity plugin manifest
+├── .claude-plugin/
+│   ├── marketplace.json       # Claude Plugin Marketplace manifest
+│   └── plugin.json            # Claude Plugin manifest
 ├── templates/
 │   ├── .cursorrules           # For Cursor IDE
-│   ├── CLAUDE.md              # For Claude Code CLI
+│   ├── CLAUDE.md              # For Claude Code CLI / Desktop
 │   ├── .windsurfrules         # For Windsurf IDE
 │   ├── copilot-instructions.md# For GitHub Copilot
 │   └── universal-system-prompt.md # For ChatGPT, Claude.ai, Gemini Web
@@ -118,6 +139,8 @@ antigravity-essentials/
     ├── antislop-human/
     ├── antislop-layoutmobile/
     ├── antislop-ui/
+    ├── data-craft/
+    ├── git-hygiene/
     ├── humanizer-indonesia/
     ├── impeccable/
     ├── jagoan/
