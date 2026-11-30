@@ -113,6 +113,7 @@ curl -fsSL https://raw.githubusercontent.com/FuzailFr/antigravity-essentials/mai
 ```text
 antigravity-essentials/
 ├── README.md
+├── CHANGELOG.md
 ├── LICENSE
 ├── install.ps1                # Windows PowerShell installer (custom CLI UI)
 ├── install.sh                 # macOS / Linux Bash installer (custom CLI UI)
@@ -144,6 +145,14 @@ antigravity-essentials/
     ├── ponytail-review/
     └── scroll-craft/
 ```
+
+---
+
+## Updates & Notifications
+
+- **Get Notified:** Click **Watch -> Custom -> Releases** on this GitHub repository to receive notifications whenever a new version is published. See [CHANGELOG.md](CHANGELOG.md) for release notes.
+- **Terminal Users:** Re-run the 1-line `install.ps1` or `install.sh` command above to pull the latest changes automatically.
+- **Claude Marketplace Users:** Keep **Sync automatically** enabled in your Marketplace settings.
 
 ---
 
