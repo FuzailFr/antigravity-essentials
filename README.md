@@ -83,7 +83,7 @@ curl -fsSL https://raw.githubusercontent.com/FuzailFr/antigravity-essentials/mai
 ## Included Skills & Rules
 
 - **jagoan**  
-  Full-stack engineering, token compression (Caveman Lite), adaptive reasoning (Simple, Efficiency, Deep), and zero-tool assumption for constrained web environments.  
+  Full-stack engineering, token compression (Caveman Lite), adaptive reasoning (Simple, Efficiency, Deep), zero-tool assumption for constrained web environments, reproducible ML/data visualization, and clean Git workflows (Conventional Commits).  
   *Author:* [FuzailFr](https://github.com/FuzailFr)
 
 - **ponytail suite** (`ponytail`, `ponytail-review`, `ponytail-audit`, `ponytail-debt`, `ponytail-gain`, `ponytail-help`)  
@@ -93,14 +93,6 @@ curl -fsSL https://raw.githubusercontent.com/FuzailFr/antigravity-essentials/mai
 - **anti-slop suite** (`antislop`, `antislop-code`, `antislop-ui`, `antislop-human`, `antislop-layoutmobile`, `antislop-copywriting`)  
   Rule sets enforcing code comment hygiene (no obvious comment filler), accessible human UI, responsive mobile layouts, and natural copy.  
   *Author:* [Miqdad Badjuber](https://github.com/miqdadbadjuber/anti-slop)
-
-- **data-craft**  
-  Reproducible Python ML pipelines, strict train/test leakage prevention, statistical significance testing, and publication-ready `matplotlib`/`seaborn` charts.  
-  *Author:* [FuzailFr](https://github.com/FuzailFr)
-
-- **git-hygiene**  
-  Safe pre-commit inspection, Conventional Commits formatting without emoji slop, atomic commits, and diff-grounded PR summaries.  
-  *Author:* [FuzailFr](https://github.com/FuzailFr)
 
 - **impeccable**  
   Design language and UX review standard. Polishes visual hierarchy, typography, design tokens, color contrast, and eliminates generic AI aesthetics.  
@@ -139,8 +131,6 @@ antigravity-essentials/
     ├── antislop-human/
     ├── antislop-layoutmobile/
     ├── antislop-ui/
-    ├── data-craft/
-    ├── git-hygiene/
     ├── humanizer-indonesia/
     ├── impeccable/
     ├── jagoan/
