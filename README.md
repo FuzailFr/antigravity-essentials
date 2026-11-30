@@ -66,7 +66,7 @@ This repository ships with native `.claude-plugin/marketplace.json` and `.claude
 1. Open [`templates/universal-system-prompt.md`](templates/universal-system-prompt.md).
 2. Choose the section matching your platform's character limit:
    - **ChatGPT (*Settings* > *Personalization* > *Custom Instructions*):** Copy **Section 1 (Compact Version, `<1,000 chars`)** into *"How would you like ChatGPT to respond?"*. No link required.
-   - **Gemini Web (*Settings* > *Petunjuk Anda untuk Gemini*):** Add the short modular cards from **Section 2** one by one via **`+ Tambahkan`** (or paste **Section 3** into **Gemini Gems**).
+   - **Gemini Web (*Settings* > *Petunjuk Anda untuk Gemini*):** Paste the **Section 2 Single-Card** prompt (`1,774 chars`) into one **`+ Tambahkan`** card (or paste **Section 3** into **Gemini Gems**).
 
 ### 3. Google Antigravity (Terminal One-Line Installer)
 * **Windows (PowerShell):**
