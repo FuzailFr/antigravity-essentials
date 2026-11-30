@@ -2,7 +2,7 @@
 
 All notable changes to **Antigravity Essentials** are documented in this file.
 
-## [1.3.0] - 2026-11-30
+## [1.1.0] - 2026-11-30
 
 ### Added
 - Cross-platform 1-line terminal installers (`install.ps1` for Windows PowerShell and `install.sh` for macOS/Linux Bash) with Style 1 CLI rail UI and automatic `git pull` updates.
@@ -12,7 +12,7 @@ All notable changes to **Antigravity Essentials** are documented in this file.
 
 ### Changed
 - Updated `jagoan` (`SKILL.md` v2.1) with unified Full-Stack, Data/ML, Git, and Security Audit workflows plus explicit author attribution (`FuzailFr`).
-- Updated `.claude-plugin/marketplace.json` (fixed `$schema` key, bumped to `1.3.0`) and `.claude-plugin/plugin.json` (`1.3.0`).
+- Updated `.claude-plugin/marketplace.json` (fixed `$schema` key, bumped to `1.1.0`) and `.claude-plugin/plugin.json` (`1.1.0`).
 - Expanded `README.md` with Claude Plugin Marketplace, ChatGPT Web Free Custom Instructions, and 1-line terminal installer guides.
 
 ## [1.0.0] - 2026-11-28

@@ -22,7 +22,7 @@ fi
 printf "\n"
 printf "   %b╔═╗╔╗╔╔╦╗╦╔═╗╦═╗╔═╗╦  ╦╦╔╦╗╦ ╦%b\n" "$CYAN" "$RESET"
 printf "   %b╠═╣║║║ ║ ║║ ╦╠╦╝╠═╣╚╗╔╝║ ║ ╚╦╝%b\n" "$CYAN" "$RESET"
-printf "   %b╩ ╩╝╚╝ ╩ ╩╚═╝╩╚═╩ ╩ ╚╝ ╩ ╩  ╩%b   %b%bessentials%b %bv1.3.0%b\n" "$PURPLE" "$RESET" "$BOLD" "$WHITE" "$RESET" "$DIM" "$RESET"
+printf "   %b╩ ╩╝╚╝ ╩ ╩╚═╝╩╚═╩ ╩ ╚╝ ╩ ╩  ╩%b   %b%bessentials%b %bv1.1.0%b\n" "$PURPLE" "$RESET" "$BOLD" "$WHITE" "$RESET" "$DIM" "$RESET"
 printf "\n"
 printf " %b┌%b  %b%bAntigravity Essentials%b  %b—  by FuzailFr%b\n" "$DIM" "$RESET" "$BOLD" "$WHITE" "$RESET" "$DIM" "$RESET"
 printf " %b│%b\n" "$DIM" "$RESET"
