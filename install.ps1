@@ -1,4 +1,4 @@
-﻿$ErrorActionPreference = "Stop"
+$ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
 $Esc = [char]27
@@ -17,21 +17,21 @@ $DisplayPath = $TargetDir.Replace($env:USERPROFILE, "~").Replace("\", "/")
 
 function Show-Header {
     Write-Host ""
-    Write-Host "   ${Cyan}╔═╗╔╗╔╔╦╗╦╔═╗╦═╗╔═╗╦  ╦╦╔╦╗╦ ╦${Reset}"
-    Write-Host "   ${Cyan}╠═╣║║║ ║ ║║ ╦╠╦╝╠═╣╚╗╔╝║ ║ ╚╦╝${Reset}"
-    Write-Host "   ${Purple}╩ ╩╝╚╝ ╩ ╩╚═╝╩╚═╩ ╩ ╚╝ ╩ ╩  ╩${Reset}   ${Bold}${White}essentials${Reset} ${Dim}v1.3.0${Reset}"
+    Write-Host "   ${Cyan}$([char]0x2554)$([char]0x2550)$([char]0x2557)$([char]0x2554)$([char]0x2557)$([char]0x2554)$([char]0x2554)$([char]0x2566)$([char]0x2557)$([char]0x2566)$([char]0x2554)$([char]0x2550)$([char]0x2557)$([char]0x2566)$([char]0x2550)$([char]0x2557)$([char]0x2554)$([char]0x2550)$([char]0x2557)$([char]0x2566)  $([char]0x2566)$([char]0x2566)$([char]0x2554)$([char]0x2566)$([char]0x2557)$([char]0x2566) $([char]0x2566)${Reset}"
+    Write-Host "   ${Cyan}$([char]0x2560)$([char]0x2550)$([char]0x2563)$([char]0x2551)$([char]0x2551)$([char]0x2551) $([char]0x2551) $([char]0x2551)$([char]0x2551) $([char]0x2566)$([char]0x2560)$([char]0x2566)$([char]0x255D)$([char]0x2560)$([char]0x2550)$([char]0x2563)$([char]0x255A)$([char]0x2557)$([char]0x2554)$([char]0x255D)$([char]0x2551) $([char]0x2551) $([char]0x255A)$([char]0x2566)$([char]0x255D)${Reset}"
+    Write-Host "   ${Purple}$([char]0x2569) $([char]0x2569)$([char]0x255D)$([char]0x255A)$([char]0x255D) $([char]0x2569) $([char]0x2569)$([char]0x255A)$([char]0x2550)$([char]0x255D)$([char]0x2569)$([char]0x255A)$([char]0x2550)$([char]0x2569) $([char]0x2569) $([char]0x255A)$([char]0x255D) $([char]0x2569) $([char]0x2569)  $([char]0x2569)${Reset}   ${Bold}${White}essentials${Reset} ${Dim}v1.3.0${Reset}"
     Write-Host ""
-    Write-Host " ${Dim}┌${Reset}  ${Bold}${White}Antigravity Essentials${Reset}  ${Dim}—  by FuzailFr${Reset}"
-    Write-Host " ${Dim}│${Reset}"
+    Write-Host " ${Dim}$([char]0x250C)${Reset}  ${Bold}${White}Antigravity Essentials${Reset}  ${Dim}$([char]0x2014)  by FuzailFr${Reset}"
+    Write-Host " ${Dim}$([char]0x2502)${Reset}"
 }
 
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
-    Write-Host " ${Red}✗${Reset} Git not found. Install Git first: https://git-scm.com"
+    Write-Host " ${Red}$([char]0x2717)${Reset} Git not found. Install Git first: https://git-scm.com"
     exit 1
 }
 
 Show-Header
-Write-Host " ${Cyan}◆${Reset}  ${Bold}Installing developer powerpack...${Reset}"
+Write-Host " ${Cyan}$([char]0x25C6)${Reset}  ${Bold}Installing developer powerpack...${Reset}"
 
 $ParentDir = Split-Path -Parent $TargetDir
 if (-not (Test-Path $ParentDir)) {
@@ -41,16 +41,16 @@ if (-not (Test-Path $ParentDir)) {
 if (Test-Path (Join-Path $TargetDir ".git")) {
     git -C $TargetDir pull --ff-only --quiet
     if ($LASTEXITCODE -ne 0) { throw "Failed to update existing repository." }
-    Write-Host " ${Dim}│${Reset}  ${Green}✓${Reset} Updated repository at ${Cyan}$DisplayPath${Reset}"
+    Write-Host " ${Dim}$([char]0x2502)${Reset}  ${Green}$([char]0x2713)${Reset} Updated repository at ${Cyan}$DisplayPath${Reset}"
 } elseif (Test-Path $TargetDir) {
     Remove-Item -Path $TargetDir -Recurse -Force
     git clone --quiet $RepoUrl $TargetDir
     if ($LASTEXITCODE -ne 0) { throw "Failed to clone repository." }
-    Write-Host " ${Dim}│${Reset}  ${Green}✓${Reset} Cloned repository to ${Cyan}$DisplayPath${Reset}"
+    Write-Host " ${Dim}$([char]0x2502)${Reset}  ${Green}$([char]0x2713)${Reset} Cloned repository to ${Cyan}$DisplayPath${Reset}"
 } else {
     git clone --quiet $RepoUrl $TargetDir
     if ($LASTEXITCODE -ne 0) { throw "Failed to clone repository." }
-    Write-Host " ${Dim}│${Reset}  ${Green}✓${Reset} Cloned repository to ${Cyan}$DisplayPath${Reset}"
+    Write-Host " ${Dim}$([char]0x2502)${Reset}  ${Green}$([char]0x2713)${Reset} Cloned repository to ${Cyan}$DisplayPath${Reset}"
 }
 
 $ManifestPath = Join-Path $TargetDir "plugin.json"
@@ -58,22 +58,22 @@ $SkillsDir    = Join-Path $TargetDir "skills"
 $TemplatesDir = Join-Path $TargetDir "templates"
 
 if (-not (Test-Path $ManifestPath) -or -not (Test-Path $SkillsDir) -or -not (Test-Path $TemplatesDir)) {
-    Write-Host " ${Dim}│${Reset}  ${Red}✗${Reset} Manifest verification failed."
+    Write-Host " ${Dim}$([char]0x2502)${Reset}  ${Red}$([char]0x2717)${Reset} Manifest verification failed."
     exit 1
 }
 
 $SkillCount    = (Get-ChildItem -Path $SkillsDir -Directory).Count
 $TemplateCount = (Get-ChildItem -Path $TemplatesDir -File).Count
 
-Write-Host " ${Dim}│${Reset}  ${Green}✓${Reset} Verified ${White}$SkillCount${Reset} skill modules & ${White}$TemplateCount${Reset} multi-platform templates"
-Write-Host " ${Dim}│${Reset}"
-Write-Host " ${Dim}├${Reset}  ${Bold}${White}Loaded Modules${Reset}"
-Write-Host " ${Dim}│${Reset}  ${Purple}•${Reset} ${White}jagoan v2.1${Reset}    ${Dim}—  Full-stack, security audit, ML & git${Reset}"
-Write-Host " ${Dim}│${Reset}  ${Purple}•${Reset} ${White}ponytail${Reset}       ${Dim}—  YAGNI & pragmatic review${Reset}"
-Write-Host " ${Dim}│${Reset}  ${Purple}•${Reset} ${White}anti-slop${Reset}      ${Dim}—  Code & UI hygiene${Reset}"
-Write-Host " ${Dim}│${Reset}  ${Purple}•${Reset} ${White}impeccable${Reset}     ${Dim}—  UI/UX & accessibility polish${Reset}"
-Write-Host " ${Dim}│${Reset}  ${Purple}•${Reset} ${White}scroll-craft${Reset}   ${Dim}—  Scroll-driven landing pages${Reset}"
-Write-Host " ${Dim}│${Reset}  ${Purple}•${Reset} ${White}humanizer-id${Reset}   ${Dim}—  Natural Indonesian prose${Reset}"
-Write-Host " ${Dim}│${Reset}"
-Write-Host " ${Dim}└${Reset}  ${Green}Ready.${Reset} Open a new Antigravity session to apply.  ${Dim}github.com/FuzailFr${Reset}"
+Write-Host " ${Dim}$([char]0x2502)${Reset}  ${Green}$([char]0x2713)${Reset} Verified ${White}$SkillCount${Reset} skill modules & ${White}$TemplateCount${Reset} multi-platform templates"
+Write-Host " ${Dim}$([char]0x2502)${Reset}"
+Write-Host " ${Dim}$([char]0x251C)${Reset}  ${Bold}${White}Loaded Modules${Reset}"
+Write-Host " ${Dim}$([char]0x2502)${Reset}  ${Purple}$([char]0x2022)${Reset} ${White}jagoan v2.1${Reset}    ${Dim}$([char]0x2014)  Full-stack, security audit, ML & git${Reset}"
+Write-Host " ${Dim}$([char]0x2502)${Reset}  ${Purple}$([char]0x2022)${Reset} ${White}ponytail${Reset}       ${Dim}$([char]0x2014)  YAGNI & pragmatic review${Reset}"
+Write-Host " ${Dim}$([char]0x2502)${Reset}  ${Purple}$([char]0x2022)${Reset} ${White}anti-slop${Reset}      ${Dim}$([char]0x2014)  Code & UI hygiene${Reset}"
+Write-Host " ${Dim}$([char]0x2502)${Reset}  ${Purple}$([char]0x2022)${Reset} ${White}impeccable${Reset}     ${Dim}$([char]0x2014)  UI/UX & accessibility polish${Reset}"
+Write-Host " ${Dim}$([char]0x2502)${Reset}  ${Purple}$([char]0x2022)${Reset} ${White}scroll-craft${Reset}   ${Dim}$([char]0x2014)  Scroll-driven landing pages${Reset}"
+Write-Host " ${Dim}$([char]0x2502)${Reset}  ${Purple}$([char]0x2022)${Reset} ${White}humanizer-id${Reset}   ${Dim}$([char]0x2014)  Natural Indonesian prose${Reset}"
+Write-Host " ${Dim}$([char]0x2502)${Reset}"
+Write-Host " ${Dim}$([char]0x2514)${Reset}  ${Green}Ready.${Reset} Open a new Antigravity session to apply.  ${Dim}github.com/FuzailFr${Reset}"
 Write-Host ""
