@@ -83,7 +83,7 @@ curl -fsSL https://raw.githubusercontent.com/FuzailFr/antigravity-essentials/mai
 ## Included Skills & Rules
 
 - **jagoan**  
-  Full-stack engineering, token compression (Caveman Lite), adaptive reasoning (Simple, Efficiency, Deep), zero-tool assumption for constrained web environments, reproducible ML/data visualization, and clean Git workflows (Conventional Commits).  
+  Full-stack engineering, token compression (Caveman Lite), adaptive reasoning (Simple, Efficiency, Deep), trust-boundary security auditing, reproducible ML/data visualization, and clean Git workflows (Conventional Commits).  
   *Author:* [FuzailFr](https://github.com/FuzailFr)
 
 - **ponytail suite** (`ponytail`, `ponytail-review`, `ponytail-audit`, `ponytail-debt`, `ponytail-gain`, `ponytail-help`)  

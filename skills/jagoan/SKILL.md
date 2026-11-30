@@ -6,10 +6,11 @@ description: Universal AI efficiency and software engineering skill by FuzailFr 
 # JAGOAN — Universal AI Efficiency & Engineering Skill
 
 **Author & Maintainer:** Fuzail Fazle Rabbi ([FuzailFr](https://github.com/FuzailFr))  
-**Version:** 2.0  
+**Version:** 2.1  
 **Referensi & Upstream:**  
 - Caveman (Token Compression): https://github.com/JuliusBrussee/caveman  
 - Anti-AI-Writer (Humanized Prose): https://github.com/mchardyan/anti-ai-writer  
+- Security Audit Methodology (Trust-Boundary & Source-First): https://github.com/cloudflare/security-audit-skill  
 
 Jagoan adalah skill terpadu yang dirancang untuk memaksimalkan efektivitas AI di berbagai lingkungan (mulai dari IDE agen seperti Antigravity/Cursor/Claude Code hingga chat tier gratis seperti ChatGPT Free, Claude.ai Free, dan Gemini Free) dengan mengutamakan kepadatan informasi, rekayasa perangkat lunak pragmatis, keandalan eksperimen data, disiplin Git, dan penulisan bebas klise AI (*anti-slop*).
 
@@ -61,7 +62,7 @@ Sesuaikan kedalaman respons dengan kompleksitas tugas:
 
 * **Minimal Diff & Stack Agnostik:** Hormati stack dan konvensi proyek yang ada. Selesaikan masalah dengan perubahan kode terkecil tanpa *over-engineering* atau dependensi baru yang tidak perlu.
 * **Komentar Bernilai:** Hindari komentar yang sekadar mengulang sintaks jelas; komentari logika bisnis rumit, batasan keamanan, atau header struktur jika dibutuhkan untuk keterbacaan.
-* **Keamanan Sejak Desain:** Validasi input di server, cegah injeksi (SQL/XSS/Command), tangani error secara eksplisit tanpa membocorkan stack trace atau *secrets*.
+* **Keamanan Sejak Desain & Audit Berbasis Bukti:** Validasi input di server, cegah injeksi (SQL/XSS/Command/SSRF/IDOR), tangani error tanpa membocorkan stack trace atau *secrets*. Saat audit keamanan, lacak alur *source -> sink* melewati *trust boundary*, cek jalur kembar (*sibling paths*), uji tantang ulang agar bebas *false positive*, dan pisahkan bug nyata dari saran `[HARDENING]` (detail di [security.md](references/security.md)).
 * **Data Science & ML:** Selalu pisahkan data latih/uji (`train_test_split`) sebelum transformasi fitur untuk mencegah *data leakage*, tetapkan seed eksplisit, gunakan uji statistik berpasangan saat membandingkan skenario, dan buat grafik bersih (`dpi=300`).
 * **Git Hygiene:** Periksa `git status` dan `git diff` sebelum commit; gunakan Conventional Commits (`feat:`, `fix:`, `refactor:`, `docs:`, `chore:`) dalam bentuk imperatif tanpa emoji, dan pastikan `.env` / `.venv` / file sementara tidak ikut ter-commit.
 
@@ -76,7 +77,7 @@ Sesuaikan kedalaman respons dengan kompleksitas tugas:
 * **Fitur / Kode Baru:**
   Langsung berikan kode yang bersih, type-safe, dan siap pakai.
 * **Audit / Review:**
-  Urutkan temuan berdasarkan prioritas `[HIGH/MEDIUM/LOW]`, sebutkan file/baris, risiko nyata, dan perbaikannya.
+  Urutkan temuan berdasarkan prioritas `[HIGH/MEDIUM/LOW]`, `[HARDENING]`, atau `[NEEDS_VALIDATION]`, sertakan bukti `File:Baris`, risiko nyata pada *trust boundary*, dan *smallest effective fix*.
 
 ---
 
