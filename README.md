@@ -1,8 +1,21 @@
 # Antigravity Essentials
 
+![Antigravity Essentials](assets/social-preview.png)
+
 Universal developer rules, plugin marketplace, and skill bundle for **Antigravity, Claude Desktop, Claude Code, Cursor, Windsurf, Copilot, ChatGPT, and Gemini**. Focuses on token efficiency (Caveman Lite), pragmatic senior engineering, clean comment hygiene, reproducible ML/data pipelines, git discipline, bespoke UI/UX craft, and natural language editing.
 
 Compatible with free and paid tiers across web browsers, desktop apps, IDEs, and terminal CLIs.
+
+---
+
+## Before vs After
+
+| Without `antigravity-essentials` | With `antigravity-essentials` |
+| :--- | :--- |
+| Long conversational intros and generic closing fluff burning free-tier quota | Direct root-cause diagnosis and targeted diff in minimal tokens (`Caveman Lite`) |
+| Over-engineered abstractions and bloated boilerplate comments (`// loop items`) | Smallest effective fix (`YAGNI`) with comment hygiene and zero dead code |
+| Generic security checklists with false alarms | Source-to-sink trust-boundary audit with self-verification (`[HIGH]` vs `[HARDENING]`) |
+| Stiff, translated Indonesian prose (*kalke*) and predictable AI phrasing | Natural, readable Indonesian (`humanizer-indonesia` & `jagoan`) |
 
 ---
 
@@ -115,6 +128,8 @@ antigravity-essentials/
 ├── README.md
 ├── CHANGELOG.md
 ├── LICENSE
+├── assets/
+│   └── social-preview.png     # 1280x640 GitHub Social Preview banner
 ├── install.ps1                # Windows PowerShell installer (custom CLI UI)
 ├── install.sh                 # macOS / Linux Bash installer (custom CLI UI)
 ├── plugin.json                # Native Antigravity plugin manifest
