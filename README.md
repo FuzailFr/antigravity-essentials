@@ -66,7 +66,7 @@ This repository ships with native `.claude-plugin/marketplace.json` and `.claude
 1. Open [`templates/universal-system-prompt.md`](templates/universal-system-prompt.md).
 2. Copy **Section 1 (Universal Single-Paste Prompt — `<1,400 chars`, fits in one paste)**:
    - **ChatGPT (*Settings* > *Personalization* > *Custom Instructions*):** Paste into *"How would you like ChatGPT to respond?"* (no link required).
-   - **Gemini Web (*Settings* > *Petunjuk Anda untuk Gemini* / *Saved Info*):** Paste into one **`+ Tambahkan`** entry (or paste **Section 2** into **Gemini Gems**).
+   - **Gemini Web (*Settings* > *Instructions for Gemini* / *Saved Info*):** Paste into one **`+ Add`** entry (or paste **Section 2** into **Gemini Gems**).
 
 ### 3. Google Antigravity (Terminal One-Line Installer)
 * **Windows (PowerShell):**
