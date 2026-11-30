@@ -56,14 +56,14 @@ This repository ships with native `.claude-plugin/marketplace.json` and `.claude
    - **ChatGPT:** *Settings* > *Personalization* > *Custom Instructions* ("How would you like ChatGPT to respond?"). No link required.
    - **Gemini:** *Gemini Gems* > *Instructions*.
 
-### 3. Google Antigravity (Terminal)
-* Linux / macOS:
-  ```bash
-  git clone https://github.com/FuzailFr/antigravity-essentials.git "$HOME/.gemini/config/plugins/antigravity-essentials"
-  ```
-* Windows (PowerShell):
+### 3. Google Antigravity (Terminal One-Line Installer)
+* **Windows (PowerShell):**
   ```powershell
-  git clone https://github.com/FuzailFr/antigravity-essentials.git "$env:USERPROFILE\.gemini\config\plugins\antigravity-essentials"
+  irm https://raw.githubusercontent.com/FuzailFr/antigravity-essentials/main/install.ps1 | iex
+  ```
+* **Linux / macOS (Bash):**
+  ```bash
+  curl -fsSL https://raw.githubusercontent.com/FuzailFr/antigravity-essentials/main/install.sh | bash
   ```
 
 ### 4. Direct Rule Download (Cursor, Claude Code, Windsurf)
@@ -114,6 +114,8 @@ curl -fsSL https://raw.githubusercontent.com/FuzailFr/antigravity-essentials/mai
 antigravity-essentials/
 ├── README.md
 ├── LICENSE
+├── install.ps1                # Windows PowerShell installer (custom CLI UI)
+├── install.sh                 # macOS / Linux Bash installer (custom CLI UI)
 ├── plugin.json                # Native Antigravity plugin manifest
 ├── .claude-plugin/
 │   ├── marketplace.json       # Claude Plugin Marketplace manifest
