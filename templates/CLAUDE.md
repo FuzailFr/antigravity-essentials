@@ -9,7 +9,7 @@
 - Comment Hygiene: Never write generic comments that describe self-evident syntax.
 - Focused Changes: Provide surgical edits. Do not regenerate entire files when a small diff suffices.
 - YAGNI & Simplicity: Choose the simplest clean solution over bloat. Prefer standard libraries.
-- Security & Correctness: Validate input boundaries, handle errors explicitly, and prevent regressions.
+- Security & Correctness: Validate input boundaries, trace source-to-sink trust boundaries, separate confirmed findings from `[HARDENING]`, split ML datasets before fit/transform, and prevent regressions.
 
 ## Frontend Craft & Web Architecture (Impeccable & Scroll-Craft)
 - UI Polish: High visual hierarchy, WCAG AA accessibility, cohesive tokens, and restrained motion.

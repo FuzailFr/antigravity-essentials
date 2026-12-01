@@ -15,6 +15,7 @@ Compatible with free and paid tiers across web browsers, desktop apps, IDEs, and
 | Long conversational intros and generic closing fluff burning free-tier quota | Direct root-cause diagnosis and targeted diff in minimal tokens (`Caveman Lite`) |
 | Over-engineered abstractions and bloated boilerplate comments (`// loop items`) | Smallest effective fix (`YAGNI`) with comment hygiene and zero dead code |
 | Generic security checklists with false alarms | Source-to-sink trust-boundary audit with self-verification (`[HIGH]` vs `[HARDENING]`) |
+| Generic AI layouts and random UI styling picks | Tailored design systems, palettes, font pairings, and WCAG AA polish (`ui-ux-pro-max` & `impeccable`) |
 | Stiff, translated Indonesian prose (*kalke*) and predictable AI phrasing | Natural, readable Indonesian (`humanizer-indonesia` & `jagoan`) |
 
 ---
@@ -131,6 +132,8 @@ antigravity-essentials/
 ├── README.md
 ├── CHANGELOG.md
 ├── LICENSE
+├── .gitignore
+├── .gitattributes
 ├── assets/
 │   └── social-preview.png     # 1280x640 GitHub Social Preview banner
 ├── install.ps1                # Windows PowerShell installer (custom CLI UI)
