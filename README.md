@@ -110,6 +110,10 @@ curl -fsSL https://raw.githubusercontent.com/FuzailFr/antigravity-essentials/mai
   Design language and UX review standard. Polishes visual hierarchy, typography, design tokens, color contrast, and eliminates generic AI aesthetics.  
   *Author:* [Paul Bakaus](https://github.com/pbakaus/impeccable)
 
+- **ui-ux-pro-max**  
+  Searchable design intelligence engine with 80 UI styles, 194 color palettes, 74 font pairings, 141 UX guidelines, 25 chart types, and 23 stack specs via local Python CLI (`scripts/search.py`).  
+  *Author:* [NextLevelBuilder](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)
+
 - **scroll-craft**  
   Builds premium scroll-driven landing pages with layered heroes, dimensional visual planes, restrained motion, and bespoke mobile composition.  
   *Author:* [Nate Herk](https://github.com/nateherkai/scroll-craft)
@@ -157,7 +161,8 @@ antigravity-essentials/
     ├── ponytail-gain/
     ├── ponytail-help/
     ├── ponytail-review/
-    └── scroll-craft/
+    ├── scroll-craft/
+    └── ui-ux-pro-max/
 ```
 
 ---

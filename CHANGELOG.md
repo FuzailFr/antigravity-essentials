@@ -2,6 +2,16 @@
 
 All notable changes to **Antigravity Essentials** are documented in this file.
 
+## [1.2.0] - 2026-12-02
+
+### Added
+- Bundled `ui-ux-pro-max` skill by NextLevelBuilder (80 UI styles, 194 palettes, 74 font pairings, 141 UX guidelines, and local Python design-system generator).
+- Unified single-paste (`<1,500 chars`) English & Indonesian system prompts in `templates/universal-system-prompt.md` for ChatGPT Free and Gemini Web (*Instructions for Gemini*).
+
+### Changed
+- Replaced `fuzailfr16@gmail.com` with GitHub noreply email in `.claude-plugin/` manifests.
+- Updated `README.md`, `install.ps1`, `install.sh`, and Claude manifests to `1.2.0`.
+
 ## [1.1.0] - 2026-11-30
 
 ### Added
