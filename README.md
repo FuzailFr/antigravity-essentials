@@ -1,5 +1,7 @@
 # Antigravity Essentials
 
+[![AgentRigs Guardrails](https://agentrigs.dev/badge/rig/FuzailFr/antigravity-essentials.svg)](https://agentrigs.dev/r/FuzailFr/antigravity-essentials)
+
 ![Antigravity Essentials](assets/social-preview.png)
 
 Universal developer rules, plugin marketplace, and skill bundle for **Antigravity, Claude Desktop, Claude Code, Cursor, Windsurf, Copilot, ChatGPT, and Gemini**. Focuses on token efficiency (Caveman Lite), pragmatic senior engineering, clean comment hygiene, reproducible ML/data pipelines, git discipline, bespoke UI/UX craft, and natural language editing.
@@ -16,6 +18,7 @@ Compatible with free and paid tiers across web browsers, desktop apps, IDEs, and
 | Over-engineered abstractions and bloated boilerplate comments (`// loop items`) | Smallest effective fix (`YAGNI`) with comment hygiene and zero dead code |
 | Generic security checklists with false alarms | Source-to-sink trust-boundary audit with self-verification (`[HIGH]` vs `[HARDENING]`) |
 | Generic AI layouts and random UI styling picks | Tailored design systems, palettes, font pairings, and WCAG AA polish (`ui-ux-pro-max` & `impeccable`) |
+| Unchecked destructive bash commands or accidental `.env` / key reads | Built-in `.claude/settings.json` deny/ask rules & `PreToolUse` bash guard (`guard-bash.mjs`) |
 | Stiff, translated Indonesian prose (*kalke*) and predictable AI phrasing | Natural, readable Indonesian (`humanizer-indonesia` & `jagoan`) |
 
 ---
@@ -131,9 +134,14 @@ curl -fsSL https://raw.githubusercontent.com/FuzailFr/antigravity-essentials/mai
 antigravity-essentials/
 ├── README.md
 ├── CHANGELOG.md
+├── CLAUDE.md                  # Root safety & engineering directives
 ├── LICENSE
 ├── .gitignore
 ├── .gitattributes
+├── .claude/
+│   ├── settings.json          # Deny/ask guardrails & PreToolUse hook config
+│   └── hooks/
+│       └── guard-bash.mjs     # Blocks destructive bash commands (exit 2)
 ├── assets/
 │   └── social-preview.png     # 1280x640 GitHub Social Preview banner
 ├── install.ps1                # Windows PowerShell installer (custom CLI UI)
