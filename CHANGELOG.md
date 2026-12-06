@@ -2,27 +2,18 @@
 
 All notable changes to **Antigravity Essentials** are documented in this file.
 
-## [1.2.1] - 2026-12-07
-
-### Added
-- Built-in Claude Code safety guardrails in `.claude/settings.json` (denies reading/editing `.env*`, `*.pem`, `*.key`, `~/.ssh`, `~/.aws`, `~/.npmrc`, `~/.netrc`, and blocks 22 destructive command patterns).
-- `PreToolUse` bash screening hook (`.claude/hooks/guard-bash.mjs`) exiting `2` on dangerous commands.
-- Concise root `CLAUDE.md` with explicit deletion, secrets, git, and production directives.
-
-### Changed
-- Updated `README.md` with AgentRigs Guardrails badge, safety row in *Before vs After*, and updated repository tree.
-
 ## [1.2.0] - 2026-12-02
 
 ### Added
 - Bundled `ui-ux-pro-max` skill by NextLevelBuilder (80 UI styles, 194 palettes, 74 font pairings, 141 UX guidelines, and local Python design-system generator).
 - Unified single-paste (`<1,500 chars`) English & Indonesian system prompts in `templates/universal-system-prompt.md` for ChatGPT Free and Gemini Web (*Instructions for Gemini*).
+- Built-in Claude Code safety guardrails in `.claude/settings.json` (denies reading/editing `.env*`, `*.pem`, `*.key`, `~/.ssh`, `~/.aws`, `~/.npmrc`, `~/.netrc`, and blocks 22 destructive command patterns) plus `PreToolUse` bash guard (`.claude/hooks/guard-bash.mjs`) and root `CLAUDE.md`.
 - Added `.gitignore` to exclude Python `__pycache__/`, OS thumbnails, and cache artifacts.
 
 ### Changed
 - Refreshed `assets/social-preview.png` (`1280x640`), `install.ps1`, and `install.sh` to `v1.2.0` (`17` skill modules) with an Obsidian/Cyan/Emerald palette (purple-free).
 - Replaced `fuzailfr16@gmail.com` with GitHub noreply email in `.claude-plugin/` manifests.
-- Updated `README.md`, `plugin.json`, and Claude manifests to `1.2.0`.
+- Updated `README.md` (with AgentRigs Guardrails badge, safety row, and updated tree), `plugin.json`, and Claude manifests to `1.2.0`.
 
 ## [1.1.0] - 2026-11-30
 
