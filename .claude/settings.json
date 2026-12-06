@@ -1,0 +1,80 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Edit(.env)",
+      "Edit(.env.*)",
+      "Edit(./.env)",
+      "Edit(./.env.*)",
+      "Edit(**/.env)",
+      "Edit(**/.env.*)",
+      "Read(**/*.pem)",
+      "Read(**/*.key)",
+      "Edit(**/*.pem)",
+      "Edit(**/*.key)",
+      "Read(~/.ssh/**)",
+      "Edit(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Edit(~/.aws/**)",
+      "Read(.npmrc)",
+      "Read(**/.npmrc)",
+      "Edit(.npmrc)",
+      "Edit(**/.npmrc)",
+      "Read(.netrc)",
+      "Read(**/.netrc)",
+      "Edit(.netrc)",
+      "Edit(**/.netrc)",
+      "Read(./secrets/**)",
+      "Edit(./secrets/**)",
+      "Read(**/credentials*)",
+      "Edit(**/credentials*)",
+      "Bash(rm -rf *)",
+      "Bash(rm -r -f *)",
+      "Bash(rm -fr *)",
+      "Bash(rm -Rf *)",
+      "Bash(/bin/rm -rf *)",
+      "Bash(bash -c *)",
+      "Bash(find * -delete*)",
+      "Bash(git push --force *)",
+      "Bash(git push -f *)",
+      "Bash(git push --force-with-lease *)",
+      "Bash(git -C * push --force*)",
+      "Bash(git reset --hard *)",
+      "Bash(git clean -fdx*)",
+      "Bash(sudo *)",
+      "Bash(chmod -R 777 *)",
+      "Bash(dd *)",
+      "Bash(mkfs*)",
+      "Bash(curl * | sh*)",
+      "Bash(terraform destroy*)",
+      "Bash(kubectl delete *)",
+      "Bash(npm publish*)",
+      "Bash(*DROP TABLE*)"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "Bash(git push:*)",
+      "Bash(rm *)",
+      "Bash(git clean *)",
+      "Bash(git rebase *)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .claude/hooks/guard-bash.mjs"
+          }
+        ]
+      }
+    ]
+  }
+}
