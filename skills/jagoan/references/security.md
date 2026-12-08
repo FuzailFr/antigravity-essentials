@@ -30,7 +30,9 @@ Saat pengguna meminta audit keamanan atau pengecekan sebelum rilis, **jangan men
 
 * **SQL / NoSQL Injection:** Wajib gunakan *parameterized queries* atau sanitasi ORM. Dilarang melakukan konkatenasi string pada query (`"SELECT ... WHERE id = " + id`).
 * **Cross-Site Scripting (XSS):** Hindari rendering HTML mentah (`dangerouslySetInnerHTML`, `v-html`, `innerHTML`) kecuali telah disanitasi (misal DOMPurify). Terapkan `Content-Security-Policy` dan `X-Content-Type-Options: nosniff`.
-* **Broken Auth & IDOR:** Validasi otorisasi mutlak di sisi server. Pastikan query selalu mengikat kepemilikan (`WHERE id = ? AND user_id = current_user.id`). Hash password dengan `Argon2id` atau `bcrypt`.
+* **Broken Auth & IDOR:** Validasi otorisasi mutlak di sisi server pada setiap request. Pastikan query selalu mengikat kepemilikan (`WHERE id = ? AND user_id = current_user.id`). Hash password dengan `Argon2id` atau `bcrypt`.
+* **Supabase & Database RLS:** Jika memakai Supabase/PostgreSQL, wajib aktifkan **Row-Level Security (RLS)** dengan policy berbasis `auth.uid()` di tiap tabel, dan jangan pernah mengekspos `service_role` key ke client.
+* **Rate Limiting Endpoint:** Terapkan rate limiting pada setiap endpoint sensitif/publik (auth, form, mutasi, AI proxy) untuk mencegah brute-force dan penyalahgunaan kuota.
 * **CSRF:** Terapkan token CSRF untuk form berbasis session dan gunakan cookie `HttpOnly`, `Secure`, `SameSite=Lax/Strict`.
 * **SSRF:** Jika server mengambil URL dari input pengguna, blokir alamat IP lokal/internal (`127.0.0.1`, `10.0.0.0/8`, `169.254.169.254`) dan batasi protokol ke `http/https`.
 
