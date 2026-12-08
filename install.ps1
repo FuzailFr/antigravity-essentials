@@ -65,7 +65,17 @@ if (-not (Test-Path $ManifestPath) -or -not (Test-Path $SkillsDir) -or -not (Tes
 $SkillCount    = (Get-ChildItem -Path $SkillsDir -Directory).Count
 $TemplateCount = (Get-ChildItem -Path $TemplatesDir -File).Count
 
+$GeminiDir  = if ($env:GEMINI_CONFIG_DIR) { $env:GEMINI_CONFIG_DIR } else { Join-Path $env:USERPROFILE ".gemini" }
+$GeminiMd   = Join-Path $GeminiDir "GEMINI.md"
+$ClaudeTpl  = Join-Path $TemplatesDir "CLAUDE.md"
+if (-not (Test-Path $GeminiDir)) { New-Item -ItemType Directory -Path $GeminiDir -Force | Out-Null }
+$BaseRules  = Get-Content -Path $ClaudeTpl -Raw -Encoding UTF8
+$SkillHint  = "`n## Modular Skills (On-Demand)`nFor specialized tasks, read ``$DisplayPath/skills/<skill-name>/SKILL.md`` (e.g. ``jagoan``, ``ui-ux-pro-max``, ``ponytail``, ``impeccable``, ``scroll-craft``, ``humanizer-indonesia``).`n"
+[System.IO.File]::WriteAllText($GeminiMd, ($BaseRules.TrimEnd() + "`n" + $SkillHint), [System.Text.UTF8Encoding]::new($false))
+$GeminiDisplay = $GeminiMd.Replace($env:USERPROFILE, "~").Replace("\", "/")
+
 Write-Host " ${Dim}$([char]0x2502)${Reset}  ${Green}$([char]0x2713)${Reset} Verified ${White}$SkillCount${Reset} skill modules & ${White}$TemplateCount${Reset} multi-platform templates"
+Write-Host " ${Dim}$([char]0x2502)${Reset}  ${Green}$([char]0x2713)${Reset} Configured Gemini CLI at ${Cyan}$GeminiDisplay${Reset}"
 Write-Host " ${Dim}$([char]0x2502)${Reset}"
 Write-Host " ${Dim}$([char]0x251C)${Reset}  ${Bold}${White}Loaded Modules${Reset}"
 Write-Host " ${Dim}$([char]0x2502)${Reset}  ${Sky}$([char]0x2022)${Reset} ${White}jagoan v2.1${Reset}    ${Dim}$([char]0x2014)  Full-stack, security audit, ML & git${Reset}"

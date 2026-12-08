@@ -50,7 +50,17 @@ fi
 SKILL_COUNT=$(find "$TARGET_DIR/skills" -mindepth 1 -maxdepth 1 -type d | wc -l | tr -d ' ')
 TEMPLATE_COUNT=$(find "$TARGET_DIR/templates" -mindepth 1 -maxdepth 1 -type f | wc -l | tr -d ' ')
 
+GEMINI_DIR="${GEMINI_CONFIG_DIR:-$HOME/.gemini}"
+GEMINI_MD="$GEMINI_DIR/GEMINI.md"
+mkdir -p "$GEMINI_DIR"
+{
+  cat "$TARGET_DIR/templates/CLAUDE.md"
+  printf "\n\n## Modular Skills (On-Demand)\nFor specialized tasks, read \`%s/skills/<skill-name>/SKILL.md\` (e.g. \`jagoan\`, \`ui-ux-pro-max\`, \`ponytail\`, \`impeccable\`, \`scroll-craft\`, \`humanizer-indonesia\`).\n" "$DISPLAY_PATH"
+} > "$GEMINI_MD"
+GEMINI_DISPLAY="${GEMINI_MD/#$HOME/~}"
+
 printf " %b│%b  %b✓%b Verified %b%s%b skill modules & %b%s%b multi-platform templates\n" "$DIM" "$RESET" "$GREEN" "$RESET" "$WHITE" "$SKILL_COUNT" "$RESET" "$WHITE" "$TEMPLATE_COUNT" "$RESET"
+printf " %b│%b  %b✓%b Configured Gemini CLI at %b%s%b\n" "$DIM" "$RESET" "$GREEN" "$RESET" "$CYAN" "$GEMINI_DISPLAY" "$RESET"
 printf " %b│%b\n" "$DIM" "$RESET"
 printf " %b├%b  %b%bLoaded Modules%b\n" "$DIM" "$RESET" "$BOLD" "$WHITE" "$RESET"
 printf " %b│%b  %b•%b %bjagoan v2.1%b    %b—  Full-stack, security audit, ML & git%b\n" "$DIM" "$RESET" "$SKY" "$RESET" "$WHITE" "$RESET" "$DIM" "$RESET"
