@@ -79,9 +79,28 @@ if (-not (Test-Path $OpenCodeSkills)) { New-Item -ItemType Directory -Path $Open
 Copy-Item -Path (Join-Path $SkillsDir "*") -Destination $OpenCodeSkills -Recurse -Force
 $OpenCodeDisplay = $OpenCodeDir.Replace($env:USERPROFILE, "~").Replace("\", "/")
 
+$ClaudeDir      = if ($env:CLAUDE_CONFIG_DIR) { $env:CLAUDE_CONFIG_DIR } else { Join-Path $env:USERPROFILE ".claude" }
+$ClaudeMd       = Join-Path $ClaudeDir "CLAUDE.md"
+$ClaudeSkills   = Join-Path $ClaudeDir "skills"
+if (-not (Test-Path $ClaudeSkills)) { New-Item -ItemType Directory -Path $ClaudeSkills -Force | Out-Null }
+[System.IO.File]::WriteAllText($ClaudeMd, $BaseRules, [System.Text.UTF8Encoding]::new($false))
+Copy-Item -Path (Join-Path $SkillsDir "*") -Destination $ClaudeSkills -Recurse -Force
+$ClaudeDisplay  = $ClaudeDir.Replace($env:USERPROFILE, "~").Replace("\", "/")
+
+$CodexDir       = if ($env:CODEX_CONFIG_DIR) { $env:CODEX_CONFIG_DIR } else { Join-Path $env:USERPROFILE ".codex" }
+$CodexMd        = Join-Path $CodexDir "AGENTS.md"
+$AgentsSkills   = if ($env:AGENTS_SKILLS_DIR) { $env:AGENTS_SKILLS_DIR } else { Join-Path $env:USERPROFILE ".agents\skills" }
+if (-not (Test-Path $CodexDir)) { New-Item -ItemType Directory -Path $CodexDir -Force | Out-Null }
+if (-not (Test-Path $AgentsSkills)) { New-Item -ItemType Directory -Path $AgentsSkills -Force | Out-Null }
+[System.IO.File]::WriteAllText($CodexMd, $BaseRules, [System.Text.UTF8Encoding]::new($false))
+Copy-Item -Path (Join-Path $SkillsDir "*") -Destination $AgentsSkills -Recurse -Force
+$CodexDisplay   = $CodexDir.Replace($env:USERPROFILE, "~").Replace("\", "/")
+
 Write-Host " ${Dim}$([char]0x2502)${Reset}  ${Green}$([char]0x2713)${Reset} Verified ${White}$SkillCount${Reset} skill modules & ${White}$TemplateCount${Reset} multi-platform templates"
-Write-Host " ${Dim}$([char]0x2502)${Reset}  ${Green}$([char]0x2713)${Reset} Configured Gemini CLI at ${Cyan}$GeminiDisplay${Reset}"
-Write-Host " ${Dim}$([char]0x2502)${Reset}  ${Green}$([char]0x2713)${Reset} Configured OpenCode at ${Cyan}$OpenCodeDisplay${Reset}"
+Write-Host " ${Dim}$([char]0x2502)${Reset}  ${Green}$([char]0x2713)${Reset} Configured Gemini CLI  at ${Cyan}$GeminiDisplay${Reset}"
+Write-Host " ${Dim}$([char]0x2502)${Reset}  ${Green}$([char]0x2713)${Reset} Configured OpenCode    at ${Cyan}$OpenCodeDisplay${Reset}"
+Write-Host " ${Dim}$([char]0x2502)${Reset}  ${Green}$([char]0x2713)${Reset} Configured Claude Code at ${Cyan}$ClaudeDisplay${Reset}"
+Write-Host " ${Dim}$([char]0x2502)${Reset}  ${Green}$([char]0x2713)${Reset} Configured Codex CLI   at ${Cyan}$CodexDisplay${Reset}"
 Write-Host " ${Dim}$([char]0x2502)${Reset}"
 Write-Host " ${Dim}$([char]0x251C)${Reset}  ${Bold}${White}Loaded Modules${Reset}"
 Write-Host " ${Dim}$([char]0x2502)${Reset}  ${Sky}$([char]0x2022)${Reset} ${White}jagoan v2.1${Reset}    ${Dim}$([char]0x2014)  Full-stack, security audit, ML & git${Reset}"
