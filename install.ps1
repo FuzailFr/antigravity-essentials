@@ -74,8 +74,17 @@ $SkillHint  = "`n## Modular Skills (On-Demand)`nFor specialized tasks, read ``$D
 [System.IO.File]::WriteAllText($GeminiMd, ($BaseRules.TrimEnd() + "`n" + $SkillHint), [System.Text.UTF8Encoding]::new($false))
 $GeminiDisplay = $GeminiMd.Replace($env:USERPROFILE, "~").Replace("\", "/")
 
+$OpenCodeDir   = if ($env:OPENCODE_CONFIG_DIR) { $env:OPENCODE_CONFIG_DIR } else { Join-Path $env:USERPROFILE ".config\opencode" }
+$OpenCodeMd    = Join-Path $OpenCodeDir "AGENTS.md"
+$OpenCodeSkills = Join-Path $OpenCodeDir "skills"
+if (-not (Test-Path $OpenCodeSkills)) { New-Item -ItemType Directory -Path $OpenCodeSkills -Force | Out-Null }
+[System.IO.File]::WriteAllText($OpenCodeMd, $BaseRules, [System.Text.UTF8Encoding]::new($false))
+Copy-Item -Path (Join-Path $SkillsDir "*") -Destination $OpenCodeSkills -Recurse -Force
+$OpenCodeDisplay = $OpenCodeDir.Replace($env:USERPROFILE, "~").Replace("\", "/")
+
 Write-Host " ${Dim}$([char]0x2502)${Reset}  ${Green}$([char]0x2713)${Reset} Verified ${White}$SkillCount${Reset} skill modules & ${White}$TemplateCount${Reset} multi-platform templates"
 Write-Host " ${Dim}$([char]0x2502)${Reset}  ${Green}$([char]0x2713)${Reset} Configured Gemini CLI at ${Cyan}$GeminiDisplay${Reset}"
+Write-Host " ${Dim}$([char]0x2502)${Reset}  ${Green}$([char]0x2713)${Reset} Configured OpenCode at ${Cyan}$OpenCodeDisplay${Reset}"
 Write-Host " ${Dim}$([char]0x2502)${Reset}"
 Write-Host " ${Dim}$([char]0x251C)${Reset}  ${Bold}${White}Loaded Modules${Reset}"
 Write-Host " ${Dim}$([char]0x2502)${Reset}  ${Sky}$([char]0x2022)${Reset} ${White}jagoan v2.1${Reset}    ${Dim}$([char]0x2014)  Full-stack, security audit, ML & git${Reset}"

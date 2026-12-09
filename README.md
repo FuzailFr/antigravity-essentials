@@ -70,8 +70,8 @@ This repository ships with native `.claude-plugin/marketplace.json` and `.claude
    - **ChatGPT (*Settings* > *Personalization* > *Custom Instructions*):** Paste into *"How would you like ChatGPT to respond?"* (no link required).
    - **Gemini Web (*Settings* > *Instructions for Gemini* / *Saved Info*):** Paste into one **`+ Add`** entry (or paste **Section 2** into **Gemini Gems**).
 
-### 3. Google Antigravity & Gemini CLI (Terminal One-Line Installer)
-Installs the plugin bundle for **Antigravity** and automatically configures `~/.gemini/GEMINI.md` (with modular skill paths) for **Gemini CLI**:
+### 3. Google Antigravity, Gemini CLI & OpenCode (Terminal One-Line Installer)
+Installs the plugin bundle for **Antigravity**, configures `~/.gemini/GEMINI.md` for **Gemini CLI**, and installs `AGENTS.md` + modular skills for **OpenCode**:
 * **Windows (PowerShell):**
   ```powershell
   irm https://raw.githubusercontent.com/FuzailFr/antigravity-essentials/main/install.ps1 | iex
