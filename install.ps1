@@ -17,12 +17,10 @@ $DisplayPath = $TargetDir.Replace($env:USERPROFILE, "~").Replace("\", "/")
 
 function Show-Header {
     Write-Host ""
-    Write-Host "   ${Cyan}$([char]0x2554)$([char]0x2550)$([char]0x2557)$([char]0x2554)$([char]0x2557)$([char]0x2554)$([char]0x2554)$([char]0x2566)$([char]0x2557)$([char]0x2566)$([char]0x2554)$([char]0x2550)$([char]0x2557)$([char]0x2566)$([char]0x2550)$([char]0x2557)$([char]0x2554)$([char]0x2550)$([char]0x2557)$([char]0x2566)  $([char]0x2566)$([char]0x2566)$([char]0x2554)$([char]0x2566)$([char]0x2557)$([char]0x2566) $([char]0x2566)${Reset}"
-    Write-Host "   ${Cyan}$([char]0x2560)$([char]0x2550)$([char]0x2563)$([char]0x2551)$([char]0x2551)$([char]0x2551) $([char]0x2551) $([char]0x2551)$([char]0x2551) $([char]0x2566)$([char]0x2560)$([char]0x2566)$([char]0x255D)$([char]0x2560)$([char]0x2550)$([char]0x2563)$([char]0x255A)$([char]0x2557)$([char]0x2554)$([char]0x255D)$([char]0x2551) $([char]0x2551) $([char]0x255A)$([char]0x2566)$([char]0x255D)${Reset}"
-    Write-Host "   ${Sky}$([char]0x2569) $([char]0x2569)$([char]0x255D)$([char]0x255A)$([char]0x255D) $([char]0x2569) $([char]0x2569)$([char]0x255A)$([char]0x2550)$([char]0x255D)$([char]0x2569)$([char]0x255A)$([char]0x2550)$([char]0x2569) $([char]0x2569) $([char]0x255A)$([char]0x255D) $([char]0x2569) $([char]0x2569)  $([char]0x2569)${Reset}   ${Bold}${White}essentials${Reset} ${Dim}v1.2.0${Reset}"
+    Write-Host "  ${Bold}${Cyan}ANTIGRAVITY ESSENTIALS${Reset}  ${Dim}v1.2.0${Reset}"
+    Write-Host "  ${Dim}Developer powerpack by github.com/FuzailFr${Reset}"
     Write-Host ""
-    Write-Host " ${Dim}$([char]0x250C)${Reset}  ${Bold}${White}Antigravity Essentials${Reset}  ${Dim}$([char]0x2014)  by FuzailFr${Reset}"
-    Write-Host " ${Dim}$([char]0x2502)${Reset}"
+    Write-Host " ${Dim}$([char]0x250C)${Reset}  ${Bold}${White}Setup${Reset}"
 }
 
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
@@ -31,7 +29,6 @@ if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
 }
 
 Show-Header
-Write-Host " ${Cyan}$([char]0x25C6)${Reset}  ${Bold}Installing developer powerpack...${Reset}"
 
 $ParentDir = Split-Path -Parent $TargetDir
 if (-not (Test-Path $ParentDir)) {

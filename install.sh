@@ -20,13 +20,10 @@ if ! command -v git >/dev/null 2>&1; then
 fi
 
 printf "\n"
-printf "   %b╔═╗╔╗╔╔╦╗╦╔═╗╦═╗╔═╗╦  ╦╦╔╦╗╦ ╦%b\n" "$CYAN" "$RESET"
-printf "   %b╠═╣║║║ ║ ║║ ╦╠╦╝╠═╣╚╗╔╝║ ║ ╚╦╝%b\n" "$CYAN" "$RESET"
-printf "   %b╩ ╩╝╚╝ ╩ ╩╚═╝╩╚═╩ ╩ ╚╝ ╩ ╩  ╩%b   %b%bessentials%b %bv1.2.0%b\n" "$SKY" "$RESET" "$BOLD" "$WHITE" "$RESET" "$DIM" "$RESET"
+printf "  %b%bANTIGRAVITY ESSENTIALS%b  %bv1.2.0%b\n" "$BOLD" "$CYAN" "$RESET" "$DIM" "$RESET"
+printf "  %bDeveloper powerpack by github.com/FuzailFr%b\n" "$DIM" "$RESET"
 printf "\n"
-printf " %b┌%b  %b%bAntigravity Essentials%b  %b—  by FuzailFr%b\n" "$DIM" "$RESET" "$BOLD" "$WHITE" "$RESET" "$DIM" "$RESET"
-printf " %b│%b\n" "$DIM" "$RESET"
-printf " %b◆%b  %bInstalling developer powerpack...%b\n" "$CYAN" "$RESET" "$BOLD" "$RESET"
+printf " %b┌%b  %b%bSetup%b\n" "$DIM" "$RESET" "$BOLD" "$WHITE" "$RESET"
 
 mkdir -p "$(dirname "$TARGET_DIR")"
 
