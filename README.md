@@ -2,7 +2,7 @@
 
 ![Antigravity Essentials](assets/social-preview.png)
 
-Universal developer rules, plugin marketplace, and skill bundle for **Antigravity, Claude Desktop, Claude Code, Cursor, Windsurf, Copilot, ChatGPT, and Gemini**. Focuses on token efficiency (Caveman Lite), pragmatic senior engineering, clean comment hygiene, reproducible ML/data pipelines, git discipline, bespoke UI/UX craft, and natural language editing.
+Universal developer rules, plugin marketplace, and skill bundle for **Antigravity, Claude Code, Codex CLI, Gemini CLI, OpenCode, Cursor, Windsurf, Copilot, ChatGPT, and Gemini Web**. Focuses on token efficiency (Caveman Lite), pragmatic senior engineering, clean comment hygiene, trust-boundary security guardrails, reproducible ML/data pipelines, bespoke UI/UX craft, and natural language editing.
 
 Compatible with free and paid tiers across web browsers, desktop apps, IDEs, and terminal CLIs.
 
@@ -27,9 +27,9 @@ Paste this instruction into **any AI agent, CLI, or IDE** (Antigravity, Cursor, 
 
 ```text
 Set up the developer rules and skills from https://github.com/FuzailFr/antigravity-essentials.git for this current environment:
-1. If in Antigravity: clone this repository to the global plugins directory (~/.gemini/config/plugins/antigravity-essentials).
-2. If in Cursor, Claude Code, Windsurf, or Copilot: fetch the matching rule file from the 'templates/' directory (.cursorrules, CLAUDE.md, .windsurfrules, or copilot-instructions.md) and place it at the project root.
-3. If in a general coding agent or workspace: load the instructions from 'templates/universal-system-prompt.md' into your active system prompt.
+1. If in Antigravity, Gemini CLI, OpenCode, Claude Code CLI, or Codex CLI: run the 1-line installer (install.ps1 on Windows or install.sh on macOS/Linux) to configure global rules and all 17 skills.
+2. If in Cursor, Windsurf, or GitHub Copilot: fetch the matching rule file from 'templates/' (.cursorrules, .windsurfrules, or copilot-instructions.md) and place it in the project.
+3. If in a general coding agent or browser chat: load the rules from 'templates/universal-system-prompt.md' into your active system prompt.
 Verify that the configuration is active and summarize the loaded skills.
 ```
 
@@ -41,9 +41,9 @@ Verify that the configuration is active and summarize the loaded skills.
 | :--- | :--- | :--- |
 | **Agentic IDE** | Antigravity | Run 1-line installer (`install.ps1` / `install.sh`) or quick install prompt |
 | **Claude Ecosystem** | Claude Desktop, Claude Code | Add as a custom **Plugin Marketplace** via `.claude-plugin/marketplace.json` |
-| **Code Editors** | Cursor, Windsurf, Copilot | Copy corresponding file from `templates/` to project root |
-| **Terminal CLI** | Claude Code, Aider, Gemini CLI | Use `templates/CLAUDE.md` or set as system prompt |
-| **Web Browsers** | ChatGPT, Claude.ai, Gemini (Free/Paid) | Paste `templates/universal-system-prompt.md` into Custom Instructions |
+| **Terminal CLIs** | Gemini CLI, OpenCode, Claude Code, Codex CLI | Run 1-line installer (`install.ps1` / `install.sh`) for global rules & 17 skills |
+| **Code Editors** | Cursor, Windsurf, GitHub Copilot | Download project rule file from `templates/` |
+| **Web Browsers** | ChatGPT, Claude.ai, Gemini Web (Free/Paid) | Paste Section 1 of `templates/universal-system-prompt.md` (`<1,400 chars`) |
 
 ---
 
@@ -81,16 +81,17 @@ Automatically installs the plugin bundle for **Antigravity**, configures **Gemin
   curl -fsSL https://raw.githubusercontent.com/FuzailFr/antigravity-essentials/main/install.sh | bash
   ```
 
-### 4. Direct Rule Download (Cursor, Claude Code, Windsurf)
+### 4. Project-Level Rule Download (Cursor, Windsurf, GitHub Copilot)
+For editors that read rules per project folder:
 ```bash
 # Cursor
 curl -fsSL https://raw.githubusercontent.com/FuzailFr/antigravity-essentials/main/templates/.cursorrules -o .cursorrules
 
-# Claude Code
-curl -fsSL https://raw.githubusercontent.com/FuzailFr/antigravity-essentials/main/templates/CLAUDE.md -o CLAUDE.md
-
 # Windsurf
 curl -fsSL https://raw.githubusercontent.com/FuzailFr/antigravity-essentials/main/templates/.windsurfrules -o .windsurfrules
+
+# GitHub Copilot
+mkdir -p .github && curl -fsSL https://raw.githubusercontent.com/FuzailFr/antigravity-essentials/main/templates/copilot-instructions.md -o .github/copilot-instructions.md
 ```
 
 ---
