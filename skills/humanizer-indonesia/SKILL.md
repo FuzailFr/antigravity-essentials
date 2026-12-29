@@ -1,6 +1,6 @@
 ---
 name: humanizer-indonesia
-description: "Menyunting teks bahasa Indonesia agar tidak terbaca sebagai tulisan AI atau terjemahan, dan kembali ke gaya penulis. Juga untuk mengaudit berkas yang sudah disunting model lain. Trigger: /humanizer-id, humanize, rapikan bahasa, biar tidak kaku, lebih mengalir, cek gaya, audit hasil Gemini."
+description: "Menyunting dan mengaudit teks bahasa Indonesia agar alami dan bebas gaya AI/terjemahan. Trigger: /humanizer-id, humanize, rapikan bahasa, cek gaya."
 ---
 
 # Humanizer Indonesia
