@@ -1,0 +1,56 @@
+name: Upstream Skills Check
+
+on:
+  schedule:
+    - cron: "0 2 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-upstream:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check upstream repositories for new commits
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'EOF'
+          import json
+          import os
+          import urllib.request
+
+          repos = [
+              ("antigravity-essentials", "FuzailFr/antigravity-essentials"),
+              ("ponytail", "DietrichGebert/ponytail"),
+              ("anti-slop", "miqdadbadjuber/anti-slop"),
+              ("impeccable", "pbakaus/impeccable"),
+              ("ui-ux-pro-max", "nextlevelbuilder/ui-ux-pro-max-skill"),
+              ("scroll-craft", "nateherkai/scroll-craft"),
+              ("humanizer-indonesia", "adhiprib/humanizer-indonesia"),
+          ]
+
+          headers = {"User-Agent": "antigravity-essentials-check"}
+          token = os.environ.get("GH_TOKEN")
+          if token:
+              headers["Authorization"] = f"Bearer {token}"
+
+          rows = []
+          for name, slug in repos:
+              req = urllib.request.Request(f"https://api.github.com/repos/{slug}/commits?per_page=1", headers=headers)
+              with urllib.request.urlopen(req, timeout=15) as resp:
+                  data = json.loads(resp.read().decode("utf-8"))
+              sha = data[0]["sha"][:7]
+              date = data[0]["commit"]["committer"]["date"][:10]
+              msg = data[0]["commit"]["message"].splitlines()[0].replace("|", "-")[:70]
+              rows.append(f"| `{name}` | `{sha}` | {date} | {msg} |")
+
+          summary = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary:
+              with open(summary, "w", encoding="utf-8") as f:
+                  f.write("## Upstream Skill Status\n\n")
+                  f.write("| Repo | Latest | Date | Commit |\n| :--- | :--- | :--- | :--- |\n")
+                  f.write("\n".join(rows) + "\n")
+          print("\n".join(rows))
+          EOF

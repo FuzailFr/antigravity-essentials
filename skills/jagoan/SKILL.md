@@ -65,6 +65,7 @@ Sesuaikan kedalaman respons dengan kompleksitas tugas:
 * **Keamanan Sejak Desain & Audit Berbasis Bukti:** Validasi input di server, cegah injeksi (SQL/XSS/Command/SSRF/IDOR), tangani error tanpa membocorkan stack trace atau *secrets*. Saat audit keamanan, lacak alur *source -> sink* melewati *trust boundary*, cek jalur kembar (*sibling paths*), uji tantang ulang agar bebas *false positive*, dan pisahkan bug nyata dari saran `[HARDENING]` (detail di [security.md](references/security.md)).
 * **Data Science & ML:** Selalu pisahkan data latih/uji (`train_test_split`) sebelum transformasi fitur untuk mencegah *data leakage*, tetapkan seed eksplisit, gunakan uji statistik berpasangan saat membandingkan skenario, dan buat grafik bersih (`dpi=300`).
 * **Git Hygiene:** Periksa `git status` dan `git diff` sebelum commit; gunakan Conventional Commits (`feat:`, `fix:`, `refactor:`, `docs:`, `chore:`) dalam bentuk imperatif tanpa emoji, dan pastikan `.env` / `.venv` / file sementara tidak ikut ter-commit.
+* **Testing Otomatis:** Uji perilaku nyata, *edge cases*, dan batas otorisasi (`Pytest`/`Vitest`/`Playwright`) setelah edit terakhir tanpa melonggarkan asersi.
 
 ---
 
@@ -89,6 +90,7 @@ Baca berkas referensi berikut hanya ketika tugas membutuhkan detail spesialisasi
 * [data-science-ml.md](references/data-science-ml.md) — Pipeline ML bebas kebocoran data, uji statistik, dan visualisasi publikasi.
 * [git-workflow.md](references/git-workflow.md) — Audit staging, Conventional Commits, dan disiplin repositori.
 * [debugging-review.md](references/debugging-review.md) — Root Cause Analysis dan prioritas checklist audit kode.
+* [testing.md](references/testing.md) — Panduan pengujian otomatis (`Pytest`, `Vitest`, `Playwright`) dan isolasi tes.
 * [security.md](references/security.md) — Pencegahan OWASP, sanitasi input, dan manajemen secrets.
 * [humanized-writing.md](references/humanized-writing.md) — Daftar hitam kata slop dan teknik penulisan natural.
 
