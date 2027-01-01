@@ -1,5 +1,7 @@
 # Antigravity Essentials
 
+[![AgentRigs Guardrails](https://agentrigs.dev/badge/rig/FuzailFr/antigravity-essentials.svg)](https://agentrigs.dev/r/FuzailFr/antigravity-essentials)
+
 ![Antigravity Essentials](assets/social-preview.png)
 
 Universal developer rules, plugin marketplace, and skill bundle for **Antigravity, Claude Code, Codex CLI, Gemini CLI, OpenCode, Cursor, Windsurf, Copilot, ChatGPT, and Gemini Web**. Focuses on token efficiency (Caveman Lite), pragmatic senior engineering, clean comment hygiene, trust-boundary security guardrails, reproducible ML/data pipelines, bespoke UI/UX craft, and natural language editing.
